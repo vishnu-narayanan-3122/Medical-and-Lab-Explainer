@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicines — MedPlain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a href="home.html" class="app-header__brand" aria-label="MedPlain home">
+        <img src="Icons/medplain-wordmark.svg" alt="MedPlain" width="147" height="34">
+      </a>
+
+      <!-- Desktop Navigation (shown at >= 768px) -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="home.html" class="desktop-nav__link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.25 10.5L12 5.25L18.75 10.5V18a.75.75 0 0 1-.75.75h-3.75V13.5h-4.5v5.25H6a.75.75 0 0 1-.75-.75v-7.5Z"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="medicines.html" class="desktop-nav__link is-active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+          <span>Medicines</span>
+        </a>
+        <a href="lab-reports.html" class="desktop-nav__link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+          <span>Lab Reports</span>
+        </a>
+      </nav>
+
+      <!-- DYNAMIC: user profile photo (replace span with <img src="..." alt="User name">) -->
+      <a href="login.html" class="avatar-link" aria-label="Account and sign out" title="Account">
+        <span>V</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- Page Header -->
+    <section>
+      <p class="eyebrow">Medicine explainer</p>
+      <h1 class="page-title">Medicines</h1>
+      <p class="page-subtitle">Search by name or scan a medicine strip.</p>
+    </section>
+
+    <!-- Search, Filter Chips & Scan Button -->
+    <section class="med-controls" aria-label="Search and filter medicines">
+      <div class="med-controls-row">
+        <div class="input-wrapper">
+          <img class="input-icon-left" src="Icons/search.svg" alt="" width="18" height="18">
+          <!-- DYNAMIC: wire search input to medicine lookup API / autocomplete -->
+          <label for="medicine-search" class="sr-only">Search medicines</label>
+          <input
+            class="form-input form-input--with-icon-left"
+            type="search"
+            id="medicine-search"
+            placeholder="Search medicines"
+          >
+        </div>
+
+        <!-- DYNAMIC: trigger camera/OCR scanner for medicine strip -->
+        <button type="button" class="btn btn-surface btn-compact" id="scan-strip-btn">
+          <img src="Icons/scan.svg" alt="" width="16" height="16">
+          <span>Scan strip</span>
+        </button>
+      </div>
+
+      <!-- DYNAMIC: filter categories loaded/filtered from backend -->
+      <div class="filter-chips" role="tablist" aria-label="Medicine categories">
+        <button type="button" class="filter-chip is-active" role="tab" aria-selected="true">All</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false">Antibiotics</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false">Pain relief</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false">Allergy</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false">Others</button>
+      </div>
+    </section>
+
+    <!-- Selected Medicine Guide -->
+    <section class="med-guide" id="saved" aria-labelledby="medicine-name">
+      <div>
+        <p class="eyebrow">Medicine guide</p>
+        <!-- DYNAMIC: selected medicine name & strength -->
+        <h2 class="med-guide__title" id="medicine-name">Amoxicillin 500 mg</h2>
+      </div>
+
+      <div class="med-guide-layout">
+        <!-- Quick Facts Card -->
+        <!-- DYNAMIC: populate quick facts (generic name, drug class, safety warning) -->
+        <div class="quick-facts-card">
+          <div class="quick-facts-card__header">
+            <span class="quick-facts-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+              </svg>
+            </span>
+            <h3 class="quick-facts-card__title">Quick facts</h3>
+          </div>
+
+          <div class="quick-facts-meta">
+            <div>
+              <p class="meta-label">Generic</p>
+              <!-- DYNAMIC: generic medicine name -->
+              <p class="meta-value">Amoxicillin</p>
+            </div>
+            <div>
+              <p class="meta-label">Class</p>
+              <!-- DYNAMIC: medicine drug class -->
+              <p class="meta-value">Penicillin antibiotic</p>
+            </div>
+          </div>
+
+          <div class="safety-note">
+            <img src="Icons/shield.svg" alt="" width="16" height="16">
+            <div>
+              <p class="safety-note__title">Safety</p>
+              <!-- DYNAMIC: safety warning copy -->
+              <p class="safety-note__text">
+                Tell your prescriber if you&rsquo;ve had a reaction to penicillin.<br>
+                Always follow your doctor&rsquo;s prescribed dose.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion Details -->
+        <!-- DYNAMIC: populate medicine guide sections from backend/LLM response -->
+        <div class="accordion-card">
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger" aria-expanded="true">
+              <span>Summary</span>
+              <img class="accordion-chevron" src="Icons/chevron-down.svg" alt="" width="17" height="17">
+            </button>
+            <div class="accordion-panel">
+              <!-- DYNAMIC: plain-language medicine summary -->
+              <p>Amoxicillin is a penicillin antibiotic that treats some bacterial infections. It doesn&rsquo;t treat colds or flu.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>How to take</span>
+              <img class="accordion-chevron" src="Icons/chevron-down.svg" alt="" width="17" height="17">
+            </button>
+            <div class="accordion-panel">
+              <!-- DYNAMIC: dosing guidance -->
+              <p>Take this medicine exactly as directed by your doctor. Finish the full course even if you feel better earlier, and space doses evenly throughout the day.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Side effects</span>
+              <img class="accordion-chevron" src="Icons/chevron-down.svg" alt="" width="17" height="17">
+            </button>
+            <div class="accordion-panel">
+              <!-- DYNAMIC: common & urgent side effects list -->
+              <ul>
+                <li>Mild nausea, upset stomach, or diarrhea</li>
+                <li>Seek urgent care for rash, swelling, or trouble breathing</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Interactions</span>
+              <img class="accordion-chevron" src="Icons/chevron-down.svg" alt="" width="17" height="17">
+            </button>
+            <div class="accordion-panel">
+              <!-- DYNAMIC: drug interaction notes -->
+              <p>Tell your doctor or pharmacist about all other medicines, vitamins, and blood thinners you take before starting Amoxicillin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save Button -->
+      <!-- DYNAMIC: wire click handler to save/unsave medicine in user profile -->
+      <button type="button" class="btn btn-primary" id="save-medicine-btn">
+        <img src="Icons/bookmark.svg" alt="" width="16" height="16">
+        <span>Save medicine</span>
+      </button>
+
+      <!-- Disclaimer -->
+      <div class="info-disclaimer">
+        <img src="Icons/shield.svg" alt="" width="16" height="16">
+        <p>This guide is general information. Follow your prescription and ask a pharmacist if you&rsquo;re unsure.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <div class="bottom-nav__inner">
+      <a href="home.html" class="bottom-nav__item">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.25 10.5L12 5.25L18.75 10.5V18a.75.75 0 0 1-.75.75h-3.75V13.5h-4.5v5.25H6a.75.75 0 0 1-.75-.75v-7.5Z"/>
+          </svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="medicines.html" class="bottom-nav__item is-active" aria-current="page">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+        </span>
+        <span>Medicines</span>
+      </a>
+      <a href="lab-reports.html" class="bottom-nav__item">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+        </span>
+        <span>Lab Reports</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    // Filter chip selection
+    document.querySelectorAll('.filter-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        document.querySelectorAll('.filter-chip').forEach(function (c) {
+          c.classList.remove('is-active');
+          c.setAttribute('aria-selected', 'false');
+        });
+        chip.classList.add('is-active');
+        chip.setAttribute('aria-selected', 'true');
+      });
+    });
+
+    // Accordion toggle
+    document.querySelectorAll('.accordion-trigger').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        var item = trigger.closest('.accordion-item');
+        var isOpen = item.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+  </script>
+</body>
+</html>

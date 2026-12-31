@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Medicines — MedPlain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a href="home.html" class="app-header__brand" aria-label="MedPlain home">
+        <img src="Icons/medplain-wordmark.svg" alt="MedPlain" width="147" height="34">
+      </a>
+
+      <!-- Desktop Navigation (shown at >= 768px) -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="home.html" class="desktop-nav__link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.25 10.5L12 5.25L18.75 10.5V18a.75.75 0 0 1-.75.75h-3.75V13.5h-4.5v5.25H6a.75.75 0 0 1-.75-.75v-7.5Z"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="medicines.html" class="desktop-nav__link is-active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+          <span>Medicines</span>
+        </a>
+        <a href="lab-reports.html" class="desktop-nav__link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+          <span>Lab Reports</span>
+        </a>
+      </nav>
+
+      <!-- DYNAMIC: user profile photo (replace span with <img src="..." alt="User name">) -->
+      <a href="login.html" class="avatar-link" aria-label="Account and sign out" title="Account">
+        <span>V</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- Page Header -->
+    <section>
+      <p class="eyebrow">Your bookmarks</p>
+      <h1 class="page-title">Saved Medicines</h1>
+      <p class="page-subtitle">Quick access to medicines you've saved.</p>
+    </section>
+
+    <!-- Search & Count -->
+    <section class="saved-toolbar" aria-label="Filter saved medicines">
+      <div class="input-wrapper">
+        <img class="input-icon-left" src="Icons/search.svg" alt="" width="18" height="18">
+        <label for="saved-med-search" class="sr-only">Search saved medicines</label>
+        <input
+          class="form-input form-input--with-icon-left"
+          type="search"
+          id="saved-med-search"
+          placeholder="Search saved medicines"
+        >
+      </div>
+      <!-- DYNAMIC: saved medicines count -->
+      <span class="status-pill status-pill--count" id="saved-med-count">3 saved</span>
+    </section>
+
+    <!-- Saved Medicines List -->
+    <!-- DYNAMIC: saved medicines list -->
+    <section class="saved-list" aria-label="Saved medicines list">
+      <!-- DYNAMIC: saved medicine row 1 -->
+      <a href="medicines.html" class="saved-row" data-search="amoxicillin 500 mg antibiotic">
+        <span class="activity-row__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+        </span>
+        <div class="saved-row__body">
+          <p class="saved-row__title">Amoxicillin 500 mg</p>
+          <p class="saved-row__meta">Antibiotic &middot; 28 Dec</p>
+        </div>
+        <span class="saved-row__trailing">
+          <img class="saved-row__bookmark" src="Icons/saved-bookmark.svg" alt="Saved" width="16" height="16">
+          <img class="saved-row__chevron" src="Icons/chevron-right.svg" alt="" width="15" height="15">
+        </span>
+      </a>
+
+      <!-- DYNAMIC: saved medicine row 2 -->
+      <a href="medicines.html" class="saved-row" data-search="paracetamol 500 mg pain relief">
+        <span class="activity-row__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+        </span>
+        <div class="saved-row__body">
+          <p class="saved-row__title">Paracetamol 500 mg</p>
+          <p class="saved-row__meta">Pain relief &middot; 22 Dec</p>
+        </div>
+        <span class="saved-row__trailing">
+          <img class="saved-row__bookmark" src="Icons/saved-bookmark.svg" alt="Saved" width="16" height="16">
+          <img class="saved-row__chevron" src="Icons/chevron-right.svg" alt="" width="15" height="15">
+        </span>
+      </a>
+
+      <!-- DYNAMIC: saved medicine row 3 -->
+      <a href="medicines.html" class="saved-row" data-search="cetirizine 10 mg allergy">
+        <span class="activity-row__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+        </span>
+        <div class="saved-row__body">
+          <p class="saved-row__title">Cetirizine 10 mg</p>
+          <p class="saved-row__meta">Allergy &middot; 15 Dec</p>
+        </div>
+        <span class="saved-row__trailing">
+          <img class="saved-row__bookmark" src="Icons/saved-bookmark.svg" alt="Saved" width="16" height="16">
+          <img class="saved-row__chevron" src="Icons/chevron-right.svg" alt="" width="15" height="15">
+        </span>
+      </a>
+    </section>
+    <!-- /DYNAMIC: saved medicines list -->
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <div class="bottom-nav__inner">
+      <a href="home.html" class="bottom-nav__item">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.25 10.5L12 5.25L18.75 10.5V18a.75.75 0 0 1-.75.75h-3.75V13.5h-4.5v5.25H6a.75.75 0 0 1-.75-.75v-7.5Z"/>
+          </svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="medicines.html" class="bottom-nav__item is-active" aria-current="page">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+        </span>
+        <span>Medicines</span>
+      </a>
+      <a href="lab-reports.html" class="bottom-nav__item">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+        </span>
+        <span>Lab Reports</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    var searchInput = document.getElementById('saved-med-search');
+    var countPill = document.getElementById('saved-med-count');
+    var rows = document.querySelectorAll('.saved-row');
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        var q = searchInput.value.trim().toLowerCase();
+        var visible = 0;
+        rows.forEach(function (row) {
+          var haystack = row.getAttribute('data-search') || '';
+          var match = haystack.indexOf(q) !== -1;
+          row.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+        countPill.textContent = visible + ' saved';
+      });
+    }
+  </script>
+</body>
+</html>

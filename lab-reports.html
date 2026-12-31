@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Reports — MedPlain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a href="home.html" class="app-header__brand" aria-label="MedPlain home">
+        <img src="Icons/medplain-wordmark.svg" alt="MedPlain" width="147" height="34">
+      </a>
+
+      <!-- Desktop Navigation (shown at >= 768px) -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="home.html" class="desktop-nav__link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.25 10.5L12 5.25L18.75 10.5V18a.75.75 0 0 1-.75.75h-3.75V13.5h-4.5v5.25H6a.75.75 0 0 1-.75-.75v-7.5Z"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="medicines.html" class="desktop-nav__link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+          <span>Medicines</span>
+        </a>
+        <a href="lab-reports.html" class="desktop-nav__link is-active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+          <span>Lab Reports</span>
+        </a>
+      </nav>
+
+      <!-- DYNAMIC: user profile photo (replace span with <img src="..." alt="User name">) -->
+      <a href="login.html" class="avatar-link" aria-label="Account and sign out" title="Account">
+        <span>V</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- Page Header -->
+    <section>
+      <p class="eyebrow">Lab report explainer</p>
+      <h1 class="page-title">Lab Reports</h1>
+      <p class="page-subtitle">See what your Lab Report means</p>
+    </section>
+
+    <!-- Upload & Loaded File -->
+    <section class="lab-upload-stack" aria-label="Report file">
+      <!-- DYNAMIC: connect file input to backend PDF/photo upload & parsing endpoint -->
+      <label class="upload-card" for="report-upload">
+        <input class="sr-only" type="file" id="report-upload" accept=".pdf,image/*">
+        <img class="upload-card__tile" src="Icons/upload-tile.svg" alt="" width="38" height="38">
+        <div class="upload-card__body">
+          <p class="upload-card__title">Upload PDF or photo</p>
+          <p class="upload-card__subtitle">Choose a clear photo or PDF</p>
+        </div>
+        <svg class="action-card__arrow" viewBox="0 0 17 17" fill="none" aria-hidden="true">
+          <path d="M2.83325 8.5H13.4583M9.20825 12.75L13.4583 8.5L9.20825 4.25" stroke="#1C5248" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </label>
+
+      <!-- DYNAMIC: loaded report filename, subtitle, and status -->
+      <div class="file-loaded-card" id="saved">
+        <img class="file-loaded-card__tile" src="Icons/file-tile.svg" alt="" width="38" height="38">
+        <div class="file-loaded-card__body">
+          <p class="file-loaded-card__name">CBC_Report.pdf</p>
+          <p class="file-loaded-card__meta">CBC + add-on tests &middot; 26 Dec</p>
+        </div>
+        <span class="status-pill status-pill--loaded">Loaded</span>
+      </div>
+    </section>
+
+    <!-- Summary Stat Cards -->
+    <!-- DYNAMIC: computed total, normal, and attention counts from parsed lab report -->
+    <section class="stats-grid" aria-label="Report summary">
+      <div class="stat-card stat-card--total">
+        <span class="stat-card__value">8</span>
+        <span class="stat-card__label">Total</span>
+      </div>
+      <div class="stat-card stat-card--normal">
+        <span class="stat-card__value">6</span>
+        <span class="stat-card__label">Normal</span>
+      </div>
+      <div class="stat-card stat-card--attention">
+        <span class="stat-card__value">2</span>
+        <span class="stat-card__label">Attention</span>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="home-section" aria-labelledby="results-heading">
+      <div class="results-header">
+        <div>
+          <h2 class="section-heading" id="results-heading">Your results</h2>
+          <p class="results-header__note">Ranges are from this example report.</p>
+        </div>
+        <!-- DYNAMIC: hide or update badge once user uploads their own report -->
+        <span class="status-pill status-pill--sample">Sample report</span>
+      </div>
+
+      <!-- DYNAMIC: render one .lab-card per biomarker; set inline --pos (0%–100%) on .range-bar__marker -->
+      <!-- Note: range bar layout mirrors Icons/reference-range-bar.svg so marker position updates dynamically -->
+      <div class="results-grid">
+        <!-- DYNAMIC: lab result 1 (Low) -->
+        <article class="lab-card">
+          <div class="lab-card__top">
+            <h3 class="lab-card__name">Hemoglobin</h3>
+            <span class="status-pill status-pill--low">Low</span>
+          </div>
+          <div class="lab-card__value-row">
+            <span class="lab-card__value">11.4</span>
+            <span class="lab-card__unit">g/dL</span>
+          </div>
+          <p class="lab-card__range-label">Lab range: 12.0&ndash;15.5 g/dL</p>
+          <div class="range-bar" role="img" aria-label="11.4 g/dL, below normal range 12.0 to 15.5 g/dL">
+            <span class="range-bar__track"></span>
+            <span class="range-bar__track range-bar__track--normal"></span>
+            <span class="range-bar__track"></span>
+            <span class="range-bar__marker range-bar__marker--low" style="--pos: 10%;"></span>
+          </div>
+          <p class="lab-card__explanation">Below the lab&rsquo;s range. Hemoglobin carries oxygen in your blood. Ask your doctor what might explain this result.</p>
+        </article>
+
+        <!-- DYNAMIC: lab result 2 (Normal) -->
+        <article class="lab-card">
+          <div class="lab-card__top">
+            <h3 class="lab-card__name">WBC</h3>
+            <span class="status-pill status-pill--normal">Normal</span>
+          </div>
+          <div class="lab-card__value-row">
+            <span class="lab-card__value">6.8</span>
+            <span class="lab-card__unit">&times;10&sup3;/&micro;L</span>
+          </div>
+          <p class="lab-card__range-label">Lab range: 4.0&ndash;11.0 &times;10&sup3;/&micro;L</p>
+          <div class="range-bar" role="img" aria-label="6.8, within normal range 4.0 to 11.0">
+            <span class="range-bar__track"></span>
+            <span class="range-bar__track range-bar__track--normal"></span>
+            <span class="range-bar__track"></span>
+            <span class="range-bar__marker range-bar__marker--normal" style="--pos: 44%;"></span>
+          </div>
+          <p class="lab-card__explanation">Your white blood cell count is within range. These cells help fight infection.</p>
+        </article>
+
+        <!-- DYNAMIC: lab result 3 (Normal) -->
+        <article class="lab-card">
+          <div class="lab-card__top">
+            <h3 class="lab-card__name">RBC</h3>
+            <span class="status-pill status-pill--normal">Normal</span>
+          </div>
+          <div class="lab-card__value-row">
+            <span class="lab-card__value">4.3</span>
+            <span class="lab-card__unit">&times;10<sup>6</sup>/&micro;L</span>
+          </div>
+          <p class="lab-card__range-label">Lab range: 4.0&ndash;5.2 &times;10<sup>6</sup>/&micro;L</p>
+          <div class="range-bar" role="img" aria-label="4.3, within normal range 4.0 to 5.2">
+            <span class="range-bar__track"></span>
+            <span class="range-bar__track range-bar__track--normal"></span>
+            <span class="range-bar__track"></span>
+            <span class="range-bar__marker range-bar__marker--normal" style="--pos: 35%;"></span>
+          </div>
+          <p class="lab-card__explanation">Your red blood cell count is within this lab&rsquo;s range.</p>
+        </article>
+
+        <!-- DYNAMIC: lab result 4 (Normal) -->
+        <article class="lab-card">
+          <div class="lab-card__top">
+            <h3 class="lab-card__name">Platelets</h3>
+            <span class="status-pill status-pill--normal">Normal</span>
+          </div>
+          <div class="lab-card__value-row">
+            <span class="lab-card__value">248</span>
+            <span class="lab-card__unit">&times;10&sup3;/&micro;L</span>
+          </div>
+          <p class="lab-card__range-label">Lab range: 150&ndash;450 &times;10&sup3;/&micro;L</p>
+          <div class="range-bar" role="img" aria-label="248, within normal range 150 to 450">
+            <span class="range-bar__track"></span>
+            <span class="range-bar__track range-bar__track--normal"></span>
+            <span class="range-bar__track"></span>
+            <span class="range-bar__marker range-bar__marker--normal" style="--pos: 40%;"></span>
+          </div>
+          <p class="lab-card__explanation">Your platelet count is within range. Platelets help stop bleeding.</p>
+        </article>
+
+        <!-- DYNAMIC: lab result 5 (Normal) -->
+        <article class="lab-card">
+          <div class="lab-card__top">
+            <h3 class="lab-card__name">Glucose (fasting)</h3>
+            <span class="status-pill status-pill--normal">Normal</span>
+          </div>
+          <div class="lab-card__value-row">
+            <span class="lab-card__value">92</span>
+            <span class="lab-card__unit">mg/dL</span>
+          </div>
+          <p class="lab-card__range-label">Lab range: 70&ndash;99 mg/dL</p>
+          <div class="range-bar" role="img" aria-label="92 mg/dL, within normal range 70 to 99 mg/dL">
+            <span class="range-bar__track"></span>
+            <span class="range-bar__track range-bar__track--normal"></span>
+            <span class="range-bar__track"></span>
+            <span class="range-bar__marker range-bar__marker--normal" style="--pos: 65%;"></span>
+          </div>
+          <p class="lab-card__explanation">Your fasting blood sugar is within this lab&rsquo;s range.</p>
+        </article>
+
+        <!-- DYNAMIC: lab result 6 (Low) -->
+        <article class="lab-card">
+          <div class="lab-card__top">
+            <h3 class="lab-card__name">Vitamin D</h3>
+            <span class="status-pill status-pill--low">Low</span>
+          </div>
+          <div class="lab-card__value-row">
+            <span class="lab-card__value">18</span>
+            <span class="lab-card__unit">ng/mL</span>
+          </div>
+          <p class="lab-card__range-label">Lab range: 20&ndash;50 ng/mL</p>
+          <div class="range-bar" role="img" aria-label="18 ng/mL, below normal range 20 to 50 ng/mL">
+            <span class="range-bar__track"></span>
+            <span class="range-bar__track range-bar__track--normal"></span>
+            <span class="range-bar__track"></span>
+            <span class="range-bar__marker range-bar__marker--low" style="--pos: 13%;"></span>
+          </div>
+          <p class="lab-card__explanation">Below this lab&rsquo;s range. Ask your doctor whether you need follow-up.</p>
+        </article>
+
+        <!-- DYNAMIC: lab result 7 (Normal) -->
+        <article class="lab-card">
+          <div class="lab-card__top">
+            <h3 class="lab-card__name">Hematocrit</h3>
+            <span class="status-pill status-pill--normal">Normal</span>
+          </div>
+          <div class="lab-card__value-row">
+            <span class="lab-card__value">37</span>
+            <span class="lab-card__unit">%</span>
+          </div>
+          <p class="lab-card__range-label">Lab range: 36&ndash;46 %</p>
+          <div class="range-bar" role="img" aria-label="37%, within normal range 36 to 46%">
+            <span class="range-bar__track"></span>
+            <span class="range-bar__track range-bar__track--normal"></span>
+            <span class="range-bar__track"></span>
+            <span class="range-bar__marker range-bar__marker--normal" style="--pos: 26%;"></span>
+          </div>
+          <p class="lab-card__explanation">The share of your blood made up of red cells is within range.</p>
+        </article>
+
+        <!-- DYNAMIC: lab result 8 (Normal) -->
+        <article class="lab-card">
+          <div class="lab-card__top">
+            <h3 class="lab-card__name">MCV</h3>
+            <span class="status-pill status-pill--normal">Normal</span>
+          </div>
+          <div class="lab-card__value-row">
+            <span class="lab-card__value">86</span>
+            <span class="lab-card__unit">fL</span>
+          </div>
+          <p class="lab-card__range-label">Lab range: 80&ndash;100 fL</p>
+          <div class="range-bar" role="img" aria-label="86 fL, within normal range 80 to 100 fL">
+            <span class="range-bar__track"></span>
+            <span class="range-bar__track range-bar__track--normal"></span>
+            <span class="range-bar__track"></span>
+            <span class="range-bar__marker range-bar__marker--normal" style="--pos: 38%;"></span>
+          </div>
+          <p class="lab-card__explanation">The average size of your red blood cells is within range.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="lab-actions" aria-label="Report actions">
+      <!-- DYNAMIC: generate/download explained report PDF -->
+      <button type="button" class="btn btn-primary" id="download-pdf-btn">
+        <img src="Icons/download.svg" alt="" width="16" height="16">
+        <span>Download PDF</span>
+      </button>
+
+      <!-- DYNAMIC: save report to user account -->
+      <button type="button" class="btn btn-primary" id="save-report-btn">
+        <img src="Icons/bookmark.svg" alt="" width="16" height="16">
+        <span>Save report</span>
+      </button>
+
+      <!-- DYNAMIC: open AI-suggested doctor questions modal/page -->
+      <button type="button" class="btn btn-surface btn-surface--primary-text" id="doctor-questions-btn">
+        <img src="Icons/chat.svg" alt="" width="16" height="16">
+        <span>Doctor questions</span>
+      </button>
+    </section>
+
+    <!-- Disclaimer -->
+    <div class="info-disclaimer">
+      <img src="Icons/shield.svg" alt="" width="16" height="16">
+      <p>Lab results don&rsquo;t diagnose a condition on their own. Review them with a healthcare professional.</p>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <div class="bottom-nav__inner">
+      <a href="home.html" class="bottom-nav__item">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.25 10.5L12 5.25L18.75 10.5V18a.75.75 0 0 1-.75.75h-3.75V13.5h-4.5v5.25H6a.75.75 0 0 1-.75-.75v-7.5Z"/>
+          </svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="medicines.html" class="bottom-nav__item">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+        </span>
+        <span>Medicines</span>
+      </a>
+      <a href="lab-reports.html" class="bottom-nav__item is-active" aria-current="page">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+        </span>
+        <span>Lab Reports</span>
+      </a>
+    </div>
+  </nav>
+</body>
+</html>

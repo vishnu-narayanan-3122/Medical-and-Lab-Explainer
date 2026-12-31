@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Reports — MedPlain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a href="home.html" class="app-header__brand" aria-label="MedPlain home">
+        <img src="Icons/medplain-wordmark.svg" alt="MedPlain" width="147" height="34">
+      </a>
+
+      <!-- Desktop Navigation (shown at >= 768px) -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="home.html" class="desktop-nav__link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.25 10.5L12 5.25L18.75 10.5V18a.75.75 0 0 1-.75.75h-3.75V13.5h-4.5v5.25H6a.75.75 0 0 1-.75-.75v-7.5Z"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="medicines.html" class="desktop-nav__link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+          <span>Medicines</span>
+        </a>
+        <a href="lab-reports.html" class="desktop-nav__link is-active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+          <span>Lab Reports</span>
+        </a>
+      </nav>
+
+      <!-- DYNAMIC: user profile photo (replace span with <img src="..." alt="User name">) -->
+      <a href="login.html" class="avatar-link" aria-label="Account and sign out" title="Account">
+        <span>V</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- Page Header -->
+    <section>
+      <p class="eyebrow">Your bookmarks</p>
+      <h1 class="page-title">Saved Reports</h1>
+      <p class="page-subtitle">Quick access to reports you've saved.</p>
+    </section>
+
+    <!-- Saved Count -->
+    <div>
+      <!-- DYNAMIC: saved reports count -->
+      <span class="status-pill status-pill--count">2 saved</span>
+    </div>
+
+    <!-- Saved Reports List -->
+    <!-- DYNAMIC: saved reports list -->
+    <section class="saved-list" aria-label="Saved reports list">
+      <!-- DYNAMIC: saved report row 1 -->
+      <a href="lab-reports.html" class="saved-row">
+        <span class="activity-row__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+        </span>
+        <div class="saved-row__body">
+          <p class="saved-row__title">CBC_Report.pdf</p>
+          <p class="saved-row__meta">26 Dec</p>
+        </div>
+        <span class="saved-row__trailing">
+          <span class="status-pill status-pill--attention">2 Attention</span>
+          <img class="saved-row__bookmark" src="Icons/saved-bookmark.svg" alt="Saved" width="16" height="16">
+          <img class="saved-row__chevron" src="Icons/chevron-right.svg" alt="" width="15" height="15">
+        </span>
+      </a>
+
+      <!-- DYNAMIC: saved report row 2 -->
+      <a href="lab-reports.html" class="saved-row">
+        <span class="activity-row__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+        </span>
+        <div class="saved-row__body">
+          <p class="saved-row__title">Lipid Profile</p>
+          <p class="saved-row__meta">19 Dec</p>
+        </div>
+        <span class="saved-row__trailing">
+          <span class="status-pill status-pill--normal">All normal</span>
+          <img class="saved-row__bookmark" src="Icons/saved-bookmark.svg" alt="Saved" width="16" height="16">
+          <img class="saved-row__chevron" src="Icons/chevron-right.svg" alt="" width="15" height="15">
+        </span>
+      </a>
+    </section>
+    <!-- /DYNAMIC: saved reports list -->
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <div class="bottom-nav__inner">
+      <a href="home.html" class="bottom-nav__item">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.25 10.5L12 5.25L18.75 10.5V18a.75.75 0 0 1-.75.75h-3.75V13.5h-4.5v5.25H6a.75.75 0 0 1-.75-.75v-7.5Z"/>
+          </svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="medicines.html" class="bottom-nav__item">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+        </span>
+        <span>Medicines</span>
+      </a>
+      <a href="lab-reports.html" class="bottom-nav__item is-active" aria-current="page">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+        </span>
+        <span>Lab Reports</span>
+      </a>
+    </div>
+  </nav>
+</body>
+</html>

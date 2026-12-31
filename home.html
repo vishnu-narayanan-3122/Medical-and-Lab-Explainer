@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — MedPlain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a href="home.html" class="app-header__brand" aria-label="MedPlain home">
+        <img src="Icons/medplain-wordmark.svg" alt="MedPlain" width="147" height="34">
+      </a>
+
+      <!-- Desktop Navigation (shown at >= 768px) -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="home.html" class="desktop-nav__link is-active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.25 10.5L12 5.25L18.75 10.5V18a.75.75 0 0 1-.75.75h-3.75V13.5h-4.5v5.25H6a.75.75 0 0 1-.75-.75v-7.5Z"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="medicines.html" class="desktop-nav__link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+          <span>Medicines</span>
+        </a>
+        <a href="lab-reports.html" class="desktop-nav__link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+          <span>Lab Reports</span>
+        </a>
+      </nav>
+
+      <!-- DYNAMIC: user profile photo (replace span with <img src="..." alt="User name">) -->
+      <a href="login.html" class="avatar-link" aria-label="Account and sign out" title="Account">
+        <span>V</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- Greeting Header -->
+    <section>
+      <p class="eyebrow">Your health dashboard</p>
+      <!-- DYNAMIC: user greeting (time-of-day + authenticated user's first name) -->
+      <h1 class="page-title">Good evening, Vishnu</h1>
+    </section>
+
+    <!-- Primary Explanation Actions -->
+    <section class="home-section" aria-labelledby="explain-heading">
+      <h2 class="section-heading" id="explain-heading">Get an explanation</h2>
+
+      <div class="action-grid">
+        <a href="medicines.html" class="action-card action-card--primary">
+          <img class="action-card__icon" src="Icons/pill-tile.svg" alt="" width="42" height="42">
+          <div class="action-card__body">
+            <p class="action-card__title">Explain a Medicine</p>
+            <p class="action-card__desc">Uses, side effects and safety</p>
+          </div>
+          <img class="action-card__arrow" src="Icons/arrow.svg" alt="" width="17" height="17">
+        </a>
+
+        <a href="lab-reports.html" class="action-card action-card--surface">
+          <img class="action-card__icon" src="Icons/file-tile.svg" alt="" width="42" height="42">
+          <div class="action-card__body">
+            <p class="action-card__title">Explain a Lab Report</p>
+            <p class="action-card__desc">Results, ranges and what they mean</p>
+          </div>
+          <svg class="action-card__arrow" viewBox="0 0 17 17" fill="none" aria-hidden="true">
+            <path d="M2.83325 8.5H13.4583M9.20825 12.75L13.4583 8.5L9.20825 4.25" stroke="#1C5248" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Saved Shortcuts -->
+      <div class="saved-buttons-grid">
+        <a href="saved-medicines.html" class="btn btn-primary btn-compact">
+          <img src="Icons/bookmark.svg" alt="" width="16" height="16">
+          <span>Saved medicine</span>
+        </a>
+        <a href="saved-reports.html" class="btn btn-primary btn-compact">
+          <img src="Icons/bookmark.svg" alt="" width="16" height="16">
+          <span>Saved reports</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="home-section" aria-labelledby="activity-heading">
+      <h2 class="section-heading" id="activity-heading">Recent Activity</h2>
+
+      <!-- DYNAMIC: populate list from user's recent medicine lookups and lab reports -->
+      <div class="activity-card">
+        <!-- DYNAMIC: activity item 1 -->
+        <a href="medicines.html" class="activity-row">
+          <span class="activity-row__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+            </svg>
+          </span>
+          <div class="activity-row__body">
+            <p class="activity-row__title">Amoxicillin 500mg</p>
+            <p class="activity-row__meta">Medicine &middot; 28 Dec</p>
+          </div>
+          <img class="activity-row__chevron" src="Icons/chevron-right.svg" alt="" width="15" height="15">
+        </a>
+
+        <!-- DYNAMIC: activity item 2 -->
+        <a href="lab-reports.html" class="activity-row">
+          <span class="activity-row__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+            </svg>
+          </span>
+          <div class="activity-row__body">
+            <p class="activity-row__title">CBC</p>
+            <p class="activity-row__meta">Lab report &middot; 26 Dec</p>
+          </div>
+          <img class="activity-row__chevron" src="Icons/chevron-right.svg" alt="" width="15" height="15">
+        </a>
+
+        <!-- DYNAMIC: activity item 3 -->
+        <a href="medicines.html" class="activity-row">
+          <span class="activity-row__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+            </svg>
+          </span>
+          <div class="activity-row__body">
+            <p class="activity-row__title">Paracetamol</p>
+            <p class="activity-row__meta">Medicine &middot; 22 Dec</p>
+          </div>
+          <img class="activity-row__chevron" src="Icons/chevron-right.svg" alt="" width="15" height="15">
+        </a>
+
+        <!-- DYNAMIC: activity item 4 -->
+        <a href="lab-reports.html" class="activity-row">
+          <span class="activity-row__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+            </svg>
+          </span>
+          <div class="activity-row__body">
+            <p class="activity-row__title">Lipid Profile</p>
+            <p class="activity-row__meta">Lab report &middot; 19 Dec</p>
+          </div>
+          <img class="activity-row__chevron" src="Icons/chevron-right.svg" alt="" width="15" height="15">
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <div class="bottom-nav__inner">
+      <a href="home.html" class="bottom-nav__item is-active" aria-current="page">
+        <span class="bottom-nav__pill">
+          <img src="Icons/home-active.svg" alt="" width="48" height="26">
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="medicines.html" class="bottom-nav__item">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 8.5l7 7M5.5 11.5l5-5a4.95 4.95 0 0 1 7 7l-5 5a4.95 4.95 0 0 1-7-7Z"/>
+          </svg>
+        </span>
+        <span>Medicines</span>
+      </a>
+      <a href="lab-reports.html" class="bottom-nav__item">
+        <span class="bottom-nav__pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4v4h4M9 13h6M9 17h6M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+        </span>
+        <span>Lab Reports</span>
+      </a>
+    </div>
+  </nav>
+</body>
+</html>

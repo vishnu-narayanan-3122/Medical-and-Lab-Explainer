@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify your email — MedPlain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <!-- Brand Wordmark -->
+    <a href="home.html" class="auth-brand" aria-label="MedPlain home">
+      <img src="Icons/medplain-wordmark.svg" alt="MedPlain" width="147" height="34">
+    </a>
+
+    <!-- Header -->
+    <header class="auth-header">
+      <p class="eyebrow">Email verification</p>
+      <h1 class="page-title">Verify your email</h1>
+      <!-- DYNAMIC: replace with authenticated/pending email address -->
+      <p class="page-subtitle">Enter the 6-digit code sent to you@example.com</p>
+    </header>
+
+    <!-- OTP Form -->
+    <!-- DYNAMIC: verify 6-digit OTP via backend endpoint; route to new-password.html (?from=reset) or home.html (signup) -->
+    <form class="auth-form" id="otp-form" action="home.html" method="get">
+      <div class="otp-inputs" role="group" aria-label="6-digit verification code">
+        <input class="otp-input" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="one-time-code" aria-label="Digit 1" required>
+        <input class="otp-input" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 2" required>
+        <input class="otp-input" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 3" required>
+        <input class="otp-input" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 4" required>
+        <input class="otp-input" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 5" required>
+        <input class="otp-input" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 6" required>
+      </div>
+
+      <!-- DYNAMIC: display OTP verification errors here -->
+
+      <div class="auth-actions">
+        <button type="submit" class="btn btn-primary">Verify &amp; Continue</button>
+      </div>
+    </form>
+
+    <p class="auth-resend">
+      Didn't receive the code?
+      <!-- DYNAMIC: trigger resend OTP email request & reset countdown timer -->
+      <button type="button" id="resend-btn">Resend in 30s</button>
+    </p>
+
+    <a href="signup.html" class="auth-back-link" id="otp-back-link">&larr; Back to Create Account</a>
+  </main>
+
+  <script>
+    // Route based on ?from=reset vs signup
+    var params = new URLSearchParams(window.location.search);
+    var isReset = params.get('from') === 'reset';
+    var otpForm = document.getElementById('otp-form');
+    var backLink = document.getElementById('otp-back-link');
+
+    if (isReset) {
+      otpForm.setAttribute('action', 'new-password.html');
+      backLink.setAttribute('href', 'forgot-password.html');
+      backLink.textContent = '\u2190 Back to Forgot Password';
+    } else {
+      otpForm.setAttribute('action', 'home.html');
+      backLink.setAttribute('href', 'signup.html');
+      backLink.textContent = '\u2190 Back to Create Account';
+    }
+
+    // 6-digit OTP auto-advance, backspace, and paste handling
+    var inputs = Array.prototype.slice.call(document.querySelectorAll('.otp-input'));
+    if (inputs.length) inputs[0].focus();
+
+    inputs.forEach(function (input, idx) {
+      input.addEventListener('input', function () {
+        input.value = input.value.replace(/\D/g, '').slice(0, 1);
+        if (input.value && idx < inputs.length - 1) {
+          inputs[idx + 1].focus();
+        }
+      });
+
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Backspace' && !input.value && idx > 0) {
+          inputs[idx - 1].focus();
+        }
+      });
+
+      input.addEventListener('paste', function (e) {
+        e.preventDefault();
+        var pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, inputs.length);
+        pasted.split('').forEach(function (digit, i) {
+          if (inputs[i]) inputs[i].value = digit;
+        });
+        var nextIdx = Math.min(pasted.length, inputs.length - 1);
+        if (inputs[nextIdx]) inputs[nextIdx].focus();
+      });
+    });
+
+    // Optional resend countdown UI
+    var resendBtn = document.getElementById('resend-btn');
+    var remaining = 30;
+    var timer = setInterval(function () {
+      remaining--;
+      if (remaining <= 0) {
+        clearInterval(timer);
+        resendBtn.textContent = 'Resend';
+        resendBtn.classList.add('is-ready');
+      } else {
+        resendBtn.textContent = 'Resend in ' + remaining + 's';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — MedPlain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <!-- Brand Wordmark -->
+    <a href="home.html" class="auth-brand" aria-label="MedPlain home">
+      <img src="Icons/medplain-wordmark.svg" alt="MedPlain" width="147" height="34">
+    </a>
+
+    <!-- Header -->
+    <header class="auth-header">
+      <p class="eyebrow">Your health, in plain language</p>
+      <h1 class="page-title">Log in</h1>
+      <p class="page-subtitle">Understand your medicines and lab results</p>
+    </header>
+
+    <!-- Login Form -->
+    <!-- DYNAMIC: Wire form action and submit handler to backend auth endpoint -->
+    <form class="auth-form" action="home.html" method="get">
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email</label>
+        <input
+          class="form-input"
+          type="email"
+          id="login-email"
+          name="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <div class="input-wrapper">
+          <input
+            class="form-input form-input--with-icon-right"
+            type="password"
+            id="login-password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+          <button
+            type="button"
+            class="input-toggle-btn"
+            aria-label="Show password"
+            aria-pressed="false"
+            data-toggle-password="login-password"
+          >
+            <img src="Icons/eye.svg" alt="" width="19" height="19">
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-forgot-row">
+        <a href="forgot-password.html" class="auth-forgot-link">Forgot password?</a>
+      </div>
+
+      <!-- DYNAMIC: Display server-side authentication error messages here if login fails -->
+
+      <div class="auth-actions">
+        <button type="submit" class="btn btn-primary">Sign in</button>
+
+        <!-- DYNAMIC: Connect Google OAuth sign-in flow -->
+        <a href="home.html" class="btn btn-surface">
+          <img src="Icons/google.svg" alt="" width="18" height="18">
+          <span>Continue with Google</span>
+        </a>
+      </div>
+    </form>
+
+    <p class="auth-switch">
+      New to MedPlain? <a href="signup.html">Create Account</a>
+    </p>
+
+    <!-- Benefits & Disclaimer -->
+    <section class="auth-benefits" aria-label="About MedPlain">
+      <h2 class="auth-benefits__title">Make sense of your health info</h2>
+      <ul class="auth-benefits__list">
+        <li class="auth-benefits__item">
+          <img src="Icons/check.svg" alt="" width="15" height="15">
+          <span>Find out what a medicine is for.</span>
+        </li>
+        <li class="auth-benefits__item">
+          <img src="Icons/check.svg" alt="" width="15" height="15">
+          <span>See which lab results are outside range.</span>
+        </li>
+        <li class="auth-benefits__item">
+          <img src="Icons/check.svg" alt="" width="15" height="15">
+          <span>Prepare questions for your next visit.</span>
+        </li>
+      </ul>
+
+      <div class="info-disclaimer info-disclaimer--plain">
+        <img src="Icons/shield.svg" alt="" width="16" height="16">
+        <p>For information only. MedPlain doesn&rsquo;t diagnose conditions or replace medical advice. Always follow doctor&rsquo;s advice</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = document.getElementById(btn.getAttribute('data-toggle-password'));
+        var isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', String(isPassword));
+        btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      });
+    });
+  </script>
+</body>
+</html>
